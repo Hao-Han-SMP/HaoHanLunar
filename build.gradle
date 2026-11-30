@@ -64,12 +64,14 @@ tasks.withType(JavaCompile).configureEach {
 }
 
 tasks.register('compileValidator', JavaCompile) {
+    javaCompiler = javaToolchains.compilerFor(java.toolchain)
     source = files(fileTree('src/main/java/vn/haohan/engine/core/system/validator'), 'src/main/java/vn/haohan/engine/core/util/PatternUtil.java')
     classpath = configurations.validatorClasspath
     destinationDirectory = layout.buildDirectory.dir('classes/validator')
 }
 
 tasks.register('validateContent', JavaExec) {
+    javaLauncher = javaToolchains.launcherFor(java.toolchain)
     group = 'verification'
     description = 'Validates content schemas and cross-references'
     dependsOn 'compileValidator'
