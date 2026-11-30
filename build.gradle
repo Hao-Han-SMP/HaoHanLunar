@@ -8,12 +8,16 @@ version = '1.0.0'
 
 java {
     toolchain {
-        languageVersion = JavaLanguageVersion.of(21)
+        languageVersion = JavaLanguageVersion.of(25)
     }
 }
 
 repositories {
     mavenCentral()
+    maven {
+        name = 'purpurmc-repo'
+        url = 'https://repo.purpurmc.org/snapshots'
+    }
     maven {
         name = 'papermc-repo'
         url = 'https://repo.papermc.io/repository/maven-public/'
@@ -33,25 +37,25 @@ configurations {
 }
 
 dependencies {
-    compileOnly 'io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT'
+    compileOnly 'org.purpurmc.purpur:purpur-api:26.3.build.2661-stable'
     compileOnly 'com.github.Hao-Han-SMP:HaoHanItemCore:v1.0.0'
     compileOnly 'com.github.Hao-Han-SMP:HaoHanDisplayUI:v1.0.2'
     compileOnly fileTree(dir: 'libs', include: ['*.jar'])
 
     validatorClasspath 'org.yaml:snakeyaml:2.2'
 
-    testImplementation 'io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT'
+    testImplementation 'org.purpurmc.purpur:purpur-api:26.3.build.2661-stable'
     testImplementation 'com.github.Hao-Han-SMP:HaoHanItemCore:v1.0.0'
     testImplementation 'com.github.Hao-Han-SMP:HaoHanDisplayUI:v1.0.2'
     testImplementation fileTree(dir: 'libs', include: ['*.jar'])
     testImplementation 'org.yaml:snakeyaml:2.2'
     testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
-    testImplementation 'org.mockito:mockito-core:5.11.0'
+    testImplementation 'org.mockito:mockito-core:5.18.0'
     testImplementation 'org.xerial:sqlite-jdbc:3.46.0.0'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
-def targetJavaVersion = 21
+def targetJavaVersion = 25
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
     if (targetJavaVersion >= 10 || JavaVersion.current().isJava10Compatible()) {
