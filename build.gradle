@@ -39,14 +39,14 @@ configurations {
 dependencies {
     compileOnly 'org.purpurmc.purpur:purpur-api:26.3.build.2661-stable'
     compileOnly 'com.github.Hao-Han-SMP:HaoHanItemCore:v1.0.0'
-    compileOnly 'com.github.Hao-Han-SMP:HaoHanDisplayUI:v1.0.2'
+    compileOnly 'com.github.Hao-Han-SMP:HaoHanDisplayUI:e95d197'
     compileOnly fileTree(dir: 'libs', include: ['*.jar'])
 
     validatorClasspath 'org.yaml:snakeyaml:2.2'
 
     testImplementation 'org.purpurmc.purpur:purpur-api:26.3.build.2661-stable'
     testImplementation 'com.github.Hao-Han-SMP:HaoHanItemCore:v1.0.0'
-    testImplementation 'com.github.Hao-Han-SMP:HaoHanDisplayUI:v1.0.2'
+    testImplementation 'com.github.Hao-Han-SMP:HaoHanDisplayUI:e95d197'
     testImplementation fileTree(dir: 'libs', include: ['*.jar'])
     testImplementation 'org.yaml:snakeyaml:2.2'
     testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
